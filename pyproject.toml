@@ -1,0 +1,11 @@
+[project]
+name = "brief-to-ad"
+version = "0.1.0"
+description = "An end-to-end pipeline that turns an ad brief into a finished, platform-ready video with captions, clean, and hook variants. An automatic quality gate filters for videos that are out of spec."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "typer>=0.29.5",
+]
