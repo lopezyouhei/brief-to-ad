@@ -1,11 +1,51 @@
 [project]
 name = "brief-to-ad"
 version = "0.1.0"
-description = "An end-to-end pipeline that turns an ad brief into a finished, platform-ready video with captions, clean, and hook variants. An automatic quality gate filters for videos that are out of spec."
+description = "An end-to-end pipeline that turns an ad brief into a finished, platform-ready video with captions, clean audio and hook variants. An automatic quality gate holds back videos that are out of spec."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.25.0",
+    "fal-client>=1.1.1",
+    "fastapi>=0.168.4",
+    "httpx>=0.29.0",
+    "jiwer>=4.0.0",
+    "kokoro-onnx>=0.6.1",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "pillow>=13.0.0",
     "pydantic>=2.14.4",
-    "python-dotenv>=1.2.4",
+    "pydantic-settings>=2.16.4",
+    "sherpa-onnx>=2.0.4",
     "typer>=0.29.5",
+    "uvicorn>=0.58.0",
+    "whisper-normalizer>=1.1.1",
 ]
+
+[project.scripts]
+brief-to-ad = "brief_to_ad.cli:app"
+
+[project.optional-dependencies]
+youtube = [
+    "google-api-python-client>=2.204.1",
+    "google-auth-oauthlib>=1.6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
