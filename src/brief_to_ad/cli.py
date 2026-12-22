@@ -5,7 +5,7 @@ from typing import Annotated
 import typer
 from pydantic import ValidationError
 
-from brief_to_ad.briefs import load_brief, load_sheet
+from brief_to_ad.briefs import explain, load_brief, load_sheet
 from brief_to_ad.config import Settings
 from brief_to_ad.models import JobStatus, QAReport, StepName
 from brief_to_ad.pipeline import NotReady, Pipeline
@@ -24,7 +24,7 @@ def read(load, path: Path):
     try:
         return load(path)
     except ValidationError as error:
-        problems = [f"  {'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors()]
+        problems = [f"  {problem}" for problem in explain(error)]
         raise fail("\n".join([f"{path} has problems:", *problems])) from None
 
 

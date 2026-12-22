@@ -40,7 +40,7 @@ STEPS = [
         make_script,
         spec=(
             *("product_name", "product_description", "audience", "key_message", "cta"),
-            *("tone", "duration_s", "hook_count", "language"),
+            *("tone", "duration_s", "hook_count", "language", "layout"),
         ),
         settings=("claude_model",),
         files=("script",),

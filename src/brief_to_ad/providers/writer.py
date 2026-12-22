@@ -92,7 +92,9 @@ def check_script(script: Script, spec: JobSpec) -> str | None:
         return f"it has {len(script.hooks)} hooks and the brief asks for {spec.hook_count}."
     if not script.body:
         return "it has no body shots."
-    if not any(shot.shows_product for shot in script.shared_shots().values()):
+    # The overlay layout puts the packshot on top of every shot.
+    in_frame = any(shot.shows_product for shot in script.shared_shots().values())
+    if not in_frame and spec.layout != "overlay":
         return "the product is never in frame."
     target = spec.duration_s * WORDS_PER_SECOND
     for name, shots in script.variants().items():

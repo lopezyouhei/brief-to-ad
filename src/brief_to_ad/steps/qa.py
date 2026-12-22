@@ -180,7 +180,7 @@ def check_product(ctx: Context, video: Path, beats: list[Beat]) -> Check:
         )
     worst = min(scores, key=scores.get, default=None)
     return Check(
-        name="product match",
+        name="product visible",
         passed=worst is not None and scores[worst] >= limit,
         value=round(scores[worst], 3) if worst else "no product shot",
         limit=f"at least {limit:g}",

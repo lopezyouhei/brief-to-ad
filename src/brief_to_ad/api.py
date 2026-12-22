@@ -3,11 +3,13 @@ import secrets
 from collections.abc import AsyncIterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Body, Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse
+from pydantic import ValidationError
 
+from brief_to_ad.briefs import explain, from_row
 from brief_to_ad.config import Settings
 from brief_to_ad.models import JobSpec, JobStatus, QAReport, Renders, StepName
 from brief_to_ad.pipeline import NotReady, Pipeline
@@ -58,6 +60,15 @@ def create_app(settings: Settings, pipeline: Pipeline | None = None) -> FastAPI:
         db.set_status(spec.id, JobStatus.PENDING)
         worker.submit(work, spec.id)
         return {"id": spec.id, "status": JobStatus.PENDING}
+
+    @app.post("/jobs/from-row", status_code=202)
+    def create_job_from_row(row: dict[str, Any]) -> dict:
+        """The same as a line in the CSV: empty cells and extra columns are fine."""
+        try:
+            spec = from_row(row)
+        except ValidationError as error:
+            raise HTTPException(422, "; ".join(explain(error))) from None
+        return create_job(spec)
 
     @app.get("/jobs/{job_id}")
     def get_job(job_id: str, request: Request) -> dict:

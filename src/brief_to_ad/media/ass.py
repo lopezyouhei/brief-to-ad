@@ -1,6 +1,7 @@
 """Writes the captions as an ASS subtitle file, one event per word so the spoken word lights up."""
 
 from functools import lru_cache
+from itertools import zip_longest
 from pathlib import Path
 
 from PIL import ImageFont
@@ -63,10 +64,14 @@ def write_captions(
             accent=ass_colour(accent),
         )
     ]
+    # Hold each word until the next one starts, or the caption flickers in the short gaps.
+    holds = {
+        id(word): after.start if after and after.start - word.end < 0.4 else word.end
+        for word, after in zip_longest(words, words[1:])
+    }
     for group in group_words(words, size, width - 2 * side):
-        for i, word in enumerate(group):
-            # Hold each word until the next one starts, or the caption flickers in the gaps.
-            end = group[i + 1].start if i + 1 < len(group) else word.end
+        for word in group:
+            end = holds[id(word)]
             text_line = " ".join(
                 f"{{\\c{ass_colour(accent)}}}{escape(w.text)}{{\\c&H00FFFFFF}}"
                 if w is word
