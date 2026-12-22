@@ -70,5 +70,6 @@ STEPS = [
         spec=("product_name", "duration_s", "aspect", "layout", "language"),
         settings=("qa",),
         files=("reference_images",),
+        version=2,
     ),
 ]

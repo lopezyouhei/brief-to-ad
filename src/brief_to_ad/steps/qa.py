@@ -13,7 +13,7 @@ from brief_to_ad.config import Limits
 from brief_to_ad.media.asr import transcribe
 from brief_to_ad.media.ass import CAPTION_TOP, SIZES
 from brief_to_ad.media.ffmpeg import ffmpeg, grab_frame, probe
-from brief_to_ad.media.product import difference_hash, similarity
+from brief_to_ad.media.product import brand_hues, difference_hash, hue_share, similarity
 from brief_to_ad.models import Beat, Check, QAReport, VariantReport
 from brief_to_ad.steps.context import Context
 
@@ -52,7 +52,7 @@ def check_variant(ctx: Context, variant: str) -> VariantReport:
             for beat in beats
             if ctx.spec.layout != "sequential" or shots[beat.shot_id].shows_product
         ]
-        checks.append(check_product(ctx, video, with_product))
+        checks.extend(check_product(ctx, video, with_product))
     return VariantReport(checks=checks)
 
 
@@ -166,25 +166,38 @@ def check_repeats(video: Path, beats: list[Beat], aspect: str, limits: Limits) -
     )
 
 
-def check_product(ctx: Context, video: Path, beats: list[Beat]) -> Check:
-    """Every product shot must match a reference image, so take the worst shot's best frame."""
-    limit = ctx.settings.qa.product_similarity
-    scores = {}
+def check_product(ctx: Context, video: Path, beats: list[Beat]) -> list[Check]:
+    """Every product shot must show the product, in its own colours."""
+    limits = ctx.settings.qa
+    hues = {hue for path in ctx.references[:1] for hue in brand_hues(path)}
+    matches, colours = {}, {}
     for beat in beats:
         times = [beat.start + (beat.end - beat.start) * share for share in (0.2, 0.5, 0.8)]
-        scores[beat.shot_id] = max(
-            similarity(
-                footage_frame(video, at, ctx.spec.aspect), ctx.references, ctx.settings.models_dir
-            )
-            for at in times
+        frames = [footage_frame(video, at, ctx.spec.aspect) for at in times]
+        matches[beat.shot_id] = max(
+            similarity(frame, ctx.references, ctx.settings.models_dir) for frame in frames
         )
-    worst = min(scores, key=scores.get, default=None)
+        colours[beat.shot_id] = min(
+            (max(hue_share(frame, hue) for frame in frames) for hue in hues), default=1.0
+        )
+    if not beats:
+        return [
+            Check(name="product visible", passed=False, value="no product shot", limit="at least 1")
+        ]
+    return [
+        _weakest("product visible", matches, limits.product_similarity, "similarity"),
+        _weakest("product colours", colours, limits.colour_share, "of the frame per colour"),
+    ]
+
+
+def _weakest(name: str, scores: dict[str, float], limit: float, unit: str) -> Check:
+    shot_id = min(scores, key=scores.get)
     return Check(
-        name="product visible",
-        passed=worst is not None and scores[worst] >= limit,
-        value=round(scores[worst], 3) if worst else "no product shot",
-        limit=f"at least {limit:g}",
-        detail=f"weakest: {worst}" if worst else "",
+        name=name,
+        passed=scores[shot_id] >= limit,
+        value=round(scores[shot_id], 3),
+        limit=f"at least {limit:g} {unit}",
+        detail=f"weakest: {shot_id}",
     )
 
 

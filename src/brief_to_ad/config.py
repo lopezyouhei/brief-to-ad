@@ -17,6 +17,7 @@ class Limits(BaseModel):
     frozen_s: float = 1.5
     word_error_rate: float = 0.10
     product_similarity: float = 0.63
+    colour_share: float = 0.01
     duplicate_bits: int = 10
     duration_tolerance: float = 0.25
 

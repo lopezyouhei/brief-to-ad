@@ -3,9 +3,11 @@
 import subprocess
 
 import pytest
+from PIL import Image
 
 from brief_to_ad.config import Limits
 from brief_to_ad.media.ffmpeg import ffmpeg, probe
+from brief_to_ad.media.product import brand_hues, hue_share
 from brief_to_ad.models import Beat, Clip, Footage, SpokenLine, StepName, Voiceover, Word
 from brief_to_ad.steps.assemble import assemble
 from brief_to_ad.steps.captions import make_captions
@@ -72,6 +74,26 @@ def test_repeated_shot_is_caught(tmp_path):
 def test_speech(heard, passed):
     script = "Try Saltline today, twenty percent off your first box."
     assert check_speech(script, heard, "Saltline", "en", LIMITS).passed is passed
+
+
+def test_brand_hues_and_their_share(tmp_path):
+    packshot = Image.new("RGBA", (100, 200), (0, 0, 0, 0))
+    packshot.paste((247, 201, 62, 255), (10, 10, 90, 120))
+    packshot.paste((18, 50, 74, 255), (10, 120, 90, 190))
+    packshot.save(tmp_path / "x.png")
+    yellow, navy = brand_hues(tmp_path / "x.png")
+    assert abs(yellow - 45) <= 15
+    assert abs(navy - 206) <= 15
+
+    frame = Image.new("RGB", (100, 100), "white")
+    frame.paste((247, 201, 62), (0, 0, 100, 10))
+    assert hue_share(frame, yellow) == pytest.approx(0.1)
+    assert hue_share(frame, navy) == 0
+
+
+def test_grey_packaging_has_no_brand_hues(tmp_path):
+    Image.new("RGB", (50, 50), "grey").save(tmp_path / "x.png")
+    assert brand_hues(tmp_path / "x.png") == []
 
 
 def test_timeline_cuts_with_the_voice():

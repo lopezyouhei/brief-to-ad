@@ -14,7 +14,7 @@ SIZES = {"9:16": (1080, 1920), "1:1": (1080, 1080), "16:9": (1920, 1080)}
 # Share of the frame kept clear at the sides and below the captions. The vertical format needs the
 # most, because TikTok, Reels and Shorts put their buttons and description on top of the video.
 SIDE_MARGIN = {"9:16": 0.12, "1:1": 0.08, "16:9": 0.15}
-BOTTOM_MARGIN = {"9:16": 0.27, "1:1": 0.12, "16:9": 0.10}
+BOTTOM_MARGIN = {"9:16": 0.27, "1:1": 0.20, "16:9": 0.20}
 
 # Everything above this line stays free of captions, so QA can look at the footage alone.
 CAPTION_TOP = {"9:16": 0.60, "1:1": 0.66, "16:9": 0.70}

@@ -95,7 +95,7 @@ def batch(
         passed = f"{len(report.passing())}/{len(report.variants)}" if report else "-"
         typer.echo(
             f"{spec.id:<28}{status:<20}{passed:<10}{time.perf_counter() - started:>8.1f}"
-            f"{pipeline.db.spent(spec.id):>7.2f}${note}"
+            f"{f'${pipeline.db.spent(spec.id):.2f}':>8}{note}"
         )
     if failed:
         raise fail(f"{failed} of {len(specs)} jobs need a look")

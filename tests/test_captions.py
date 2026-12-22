@@ -2,7 +2,7 @@ import pytest
 
 from brief_to_ad.media.align import align
 from brief_to_ad.media.asr import join_tokens
-from brief_to_ad.media.ass import group_words, text_width, timestamp, write_captions
+from brief_to_ad.media.ass import SIZES, group_words, text_width, timestamp, write_captions
 from brief_to_ad.models import Word
 from brief_to_ad.providers.voices import words_from_characters
 
@@ -66,3 +66,13 @@ def test_ass_file(tmp_path):
 
 def test_timestamp_rounds_up_into_the_next_minute():
     assert timestamp(59.999) == "0:01:00.00"
+
+
+@pytest.mark.parametrize("aspect", ["9:16", "1:1", "16:9"])
+def test_button_stays_inside_the_frame(tmp_path, aspect):
+    path = tmp_path / "x.ass"
+    write_captions(path, heard("One"), aspect, "#F7C93E", ("Buy", 1, 2))
+    button = next(
+        line for line in path.read_text().splitlines() if line.startswith("Style: Button")
+    )
+    assert int(button.split(",")[-1]) >= 0.05 * SIZES[aspect][1]

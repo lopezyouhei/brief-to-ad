@@ -76,3 +76,36 @@ def difference_hash(frame: Image.Image) -> int:
     grey = np.asarray(frame.convert("L").resize((9, 8)), dtype=np.int16)
     bits = (grey[:, 1:] > grey[:, :-1]).flatten()
     return int("".join("1" if bit else "0" for bit in bits), 2)
+
+
+def brand_hues(reference: Path) -> list[int]:
+    """The strong colours of the packaging as hues in degrees. Empty for black, white or grey."""
+    image = Image.open(reference).convert("RGBA")
+    opaque = np.asarray(image)[..., 3] > 200
+    hue, vivid = _hue(image.convert("RGB"))
+    counts = np.histogram(hue[opaque & vivid], bins=24, range=(0, 360))[0]
+    # A colour that sits on the edge of a bin is split over two, so look at pairs.
+    pairs = counts + np.roll(counts, -1)
+    hues = []
+    for i in np.argsort(-pairs):
+        middle = int(i) * 15 + 15
+        if pairs[i] < 0.15 * opaque.sum():
+            break
+        if all(_apart(middle, other) >= 45 for other in hues):
+            hues.append(middle)
+    return hues
+
+
+def hue_share(frame: Image.Image, wanted: int) -> float:
+    """Share of the frame that has about this hue."""
+    hue, vivid = _hue(frame)
+    return float((vivid & (_apart(hue, wanted) <= 20)).mean())
+
+
+def _hue(image: Image.Image) -> tuple[np.ndarray, np.ndarray]:
+    hsv = np.asarray(image.convert("HSV"), dtype=np.float32) / 255
+    return hsv[..., 0] * 360, (hsv[..., 1] > 0.4) & (hsv[..., 2] > 0.15)
+
+
+def _apart(a, b):
+    return abs((a - b + 180) % 360 - 180)
