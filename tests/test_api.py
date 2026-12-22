@@ -73,6 +73,18 @@ def test_token(settings, script):
         assert allowed.status_code == 404
 
 
+def test_video_links_work_without_the_token(settings, script):
+    settings.api_token = "secret"
+    token = {"Authorization": "Bearer secret"}
+    app = create_app(settings, Pipeline(settings, FakeSteps(script).all()))
+    with TestClient(app) as client:
+        client.post("/jobs", json=BRIEF, headers=token)
+        link = wait(client, token)["variants"]["hook-1"]["video"]
+        assert client.get(link).status_code == 200
+        assert client.get(link.replace("hook-1", "hook-2")).status_code == 403
+        assert client.get(link.split("?")[0]).status_code == 403
+
+
 def test_unfinished_jobs_restart_with_the_server(settings, script, spec):
     pipeline = Pipeline(settings, FakeSteps(script).all())
     pipeline.submit(spec)

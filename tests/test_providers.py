@@ -1,8 +1,11 @@
 import base64
 import json
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import anthropic
+import fal_client
 import httpx
 import httpx2
 import pytest
@@ -19,6 +22,7 @@ from brief_to_ad.providers.footage import (
     NoFootage,
     Pixabay,
 )
+from brief_to_ad.providers.publishers import YouTube
 from brief_to_ad.providers.voices import ElevenLabs, wav_duration
 from brief_to_ad.providers.writer import ScriptError, check_script, write_script
 
@@ -101,6 +105,57 @@ def test_fal_price_matches_their_example():
     # fal's page: a 5 second 1080p clip costs about $0.243
     fal = FalVideo(Settings(_env_file=None, fal_resolution="1080p"), client=object())
     assert fal.price(5, "9:16") == pytest.approx(0.243)
+
+
+def test_fal_request(tmp_path):
+    calls = []
+
+    class Client:
+        statuses = [fal_client.InProgress(logs=None), fal_client.Completed(logs=None, metrics={})]
+
+        def upload_file(self, path):
+            return f"https://fal.test/{path.name}"
+
+        def submit(self, model, arguments):
+            calls.append((model, arguments))
+            return SimpleNamespace(request_id="abc")
+
+        def status(self, model, request_id):
+            return self.statuses.pop(0)
+
+        def result(self, model, request_id):
+            return {"video": {"url": f"https://fal.test/{request_id}.mp4"}, "seed": 1}
+
+    fal = FalVideo(Settings(_env_file=None), client=Client())
+    assert fal.submit("A sachet turns", tmp_path / "packshot.png", 4, "9:16") == "abc"
+    assert calls[0][1] == {
+        "prompt": "A sachet turns",
+        "image_url": "https://fal.test/packshot.png",
+        "resolution": "480p",
+        "duration": "4",
+        "aspect_ratio": "9:16",
+    }
+    assert fal.poll("abc") is None
+    assert fal.poll("abc") == "https://fal.test/abc.mp4"
+
+    fal.client.statuses = [fal_client.Completed(logs=None, metrics={}, error="bad image")]
+    with pytest.raises(GenerationFailed, match="bad image"):
+        fal.poll("abc")
+
+
+def test_youtube_upload_is_private_and_labelled(tmp_path, spec, script):
+    pytest.importorskip("googleapiclient")
+    video = tmp_path / "x.mp4"
+    video.write_bytes(b"video")
+    service = MagicMock()
+    insert = service.videos.return_value.insert
+    insert.return_value.next_chunk.side_effect = [(None, None), (None, {"id": "xyz"})]
+    url = YouTube(tmp_path / "token.json", service).publish(video, "hook-1", spec, script)
+    assert url == "https://youtu.be/xyz"
+    body = insert.call_args.kwargs["body"]
+    assert body["status"]["privacyStatus"] == "private"
+    assert body["status"]["containsSyntheticMedia"] is True
+    assert body["snippet"]["description"] == "Salt, sorted.\n\n#running #trailrun"
 
 
 def test_fal_buys_whole_seconds():
