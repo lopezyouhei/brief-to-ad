@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "Turn your sports drink around and read the label.",
+      "visual": "Close-up of bubbles rising through a cold citrus drink with a slice of lemon",
+      "search": "fizz bubbles drink",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "A lot of them are sugar water with a little salt in it.",
+      "visual": "A glass of water slowly emptying in front of a coral wall",
+      "search": "glass water emptying",
+      "shows_product": false
+    },
+    {
+      "line": "Saltline is the other way around: electrolytes, citrus, and zero sugar.",
+      "visual": "Large salt crystals tumbling slowly through dark blue space",
+      "search": "salt crystals falling",
+      "shows_product": false
+    }
+  ],
+  "cta": {
+    "line": "Saltline. See what's inside.",
+    "visual": "Drifting past green mountain ridges on a clear morning",
+    "search": "mountain ridge hiking",
+    "shows_product": false
+  },
+  "caption": "All the electrolytes, none of the sugar.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "sugar"
+  ]
+}

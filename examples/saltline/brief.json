@@ -1,0 +1,18 @@
+{
+  "id": "saltline-launch",
+  "product_name": "Saltline",
+  "product_description": "Citrus electrolyte mix in single-serve sachets. One sachet goes into half a litre of water. Zero sugar.",
+  "audience": "Amateur runners and gym-goers, 25 to 45",
+  "key_message": "Water alone doesn't replace the salt you sweat out",
+  "cta": "20% off your first box",
+  "tone": "playful",
+  "duration_s": 20,
+  "aspect": "9:16",
+  "reference_images": [
+    "examples/saltline/packshot.png"
+  ],
+  "landing_url": "https://example.com/saltline",
+  "hook_count": 3,
+  "music": "examples/saltline/music.m4a",
+  "script": "examples/saltline/scripts/launch.json"
+}

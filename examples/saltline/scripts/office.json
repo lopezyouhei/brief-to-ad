@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "That glass of water on your desk has been there since nine.",
+      "visual": "A glass of water slowly emptying in front of a coral wall",
+      "search": "glass water emptying",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "Maybe it's just boring. Give it some citrus and a little fizz.",
+      "visual": "Close-up of bubbles rising through a cold citrus drink with a slice of lemon",
+      "search": "fizz bubbles drink",
+      "shows_product": false
+    },
+    {
+      "line": "Saltline has real electrolytes, zero sugar, and an actual taste.",
+      "visual": "Top-down view of the sachet among slowly turning lemon slices",
+      "search": "sachet lemon citrus",
+      "shows_product": true
+    }
+  ],
+  "cta": {
+    "line": "Try the Saltline desk pack.",
+    "visual": "A row of sachets on a peach backdrop, camera sliding past",
+    "search": "row sachets box",
+    "shows_product": true
+  },
+  "caption": "Makes plain water worth drinking.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "office"
+  ]
+}

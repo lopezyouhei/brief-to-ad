@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "You know the feeling: one sachet left, and it's only Tuesday.",
+      "visual": "A row of sachets on a peach backdrop, camera sliding past",
+      "search": "row sachets box",
+      "shows_product": true
+    }
+  ],
+  "body": [
+    {
+      "line": "With a Saltline subscription, a fresh box lands before the old one runs out.",
+      "visual": "Top-down view of the sachet among slowly turning lemon slices",
+      "search": "sachet lemon citrus",
+      "shows_product": true
+    },
+    {
+      "line": "Skip a month, change the size, or cancel whenever you like.",
+      "visual": "Drifting past green mountain ridges on a clear morning",
+      "search": "mountain ridge hiking",
+      "shows_product": false
+    }
+  ],
+  "cta": {
+    "line": "Subscribe to Saltline, and save fifteen percent.",
+    "visual": "The sachet stands on a white podium against a teal studio wall, turning slowly",
+    "search": "sachet podium studio",
+    "shows_product": true
+  },
+  "caption": "Never run out mid-week.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "subscribe"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "Your gym bag is missing something, and it isn't another shaker.",
+      "visual": "A glass of water slowly emptying in front of a coral wall",
+      "search": "glass water emptying",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "You sweat out salt from the very first set, so put it back early.",
+      "visual": "Large salt crystals tumbling slowly through dark blue space",
+      "search": "salt crystals falling",
+      "shows_product": false
+    },
+    {
+      "line": "One sachet of Saltline, half a litre of water, and you're ready to go.",
+      "visual": "Close-up of bubbles rising through a cold citrus drink with a slice of lemon",
+      "search": "fizz bubbles drink",
+      "shows_product": false
+    }
+  ],
+  "cta": {
+    "line": "Start with seven sachets of Saltline.",
+    "visual": "A runner's view of an empty desert road at sunrise, moving forward",
+    "search": "road running sunrise",
+    "shows_product": false
+  },
+  "caption": "Mix it before you train.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "gym"
+  ]
+}

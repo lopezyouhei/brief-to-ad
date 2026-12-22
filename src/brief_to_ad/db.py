@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS generations (
     request_id TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS publications (
-    video_digest TEXT PRIMARY KEY,
+    key TEXT PRIMARY KEY,
     url TEXT NOT NULL
 );
 """
@@ -148,13 +148,11 @@ class Database:
         with self.connect() as db:
             db.execute("DELETE FROM generations WHERE key = ?", (key,))
 
-    def published_url(self, video_digest: str) -> str | None:
+    def published_url(self, key: str) -> str | None:
         with self.connect() as db:
-            row = db.execute(
-                "SELECT url FROM publications WHERE video_digest = ?", (video_digest,)
-            ).fetchone()
+            row = db.execute("SELECT url FROM publications WHERE key = ?", (key,)).fetchone()
         return row and row[0]
 
-    def save_publication(self, video_digest: str, url: str) -> None:
+    def save_publication(self, key: str, url: str) -> None:
         with self.connect() as db:
-            db.execute("INSERT INTO publications VALUES (?, ?)", (video_digest, url))
+            db.execute("INSERT INTO publications VALUES (?, ?)", (key, url))

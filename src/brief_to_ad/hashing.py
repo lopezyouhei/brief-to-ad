@@ -24,6 +24,8 @@ def _plain(value: Any) -> Any:
             return {str(k): _plain(v) for k, v in value.items()}
         case list() | tuple():
             return [_plain(v) for v in value]
+        case Path() if value.is_dir():
+            return {file.name: file_digest(file) for file in value.iterdir() if file.is_file()}
         case Path():
             return file_digest(value)
         case str() | int() | float() | None:

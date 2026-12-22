@@ -162,7 +162,3 @@ class QAReport(BaseModel):
 
     def passing(self) -> list[str]:
         return [name for name, report in self.variants.items() if report.passed]
-
-
-class Published(BaseModel):
-    urls: dict[str, str]

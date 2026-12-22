@@ -1,0 +1,9 @@
+{
+  "name": "saltline-footage",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.63.0",
+    "three": "^0.188.0"
+  }
+}

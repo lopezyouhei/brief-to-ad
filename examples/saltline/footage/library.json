@@ -1,0 +1,47 @@
+[
+  {
+    "file": "hero.mp4",
+    "tags": "sachet packshot pedestal podium stands studio teal turning slowly",
+    "shows_product": true
+  },
+  {
+    "file": "pour.mp4",
+    "tags": "sachet pour powder into glass water mix tear shake",
+    "shows_product": true
+  },
+  {
+    "file": "row.mp4",
+    "tags": "row of sachets box lined up stock desk travel pack peach",
+    "shows_product": true
+  },
+  {
+    "file": "citrus.mp4",
+    "tags": "sachet lemon citrus slices flavour taste fresh top down green",
+    "shows_product": true
+  },
+  {
+    "file": "fizz.mp4",
+    "tags": "fizz bubbles glass drink citrus lemon refreshing cold closeup",
+    "shows_product": false
+  },
+  {
+    "file": "road.mp4",
+    "tags": "road run running sunrise morning desert drive cycling heat miles",
+    "shows_product": false
+  },
+  {
+    "file": "drain.mp4",
+    "tags": "glass of water emptying drinking empty thirsty tired coral",
+    "shows_product": false
+  },
+  {
+    "file": "salt.mp4",
+    "tags": "salt crystals falling sweat minerals navy",
+    "shows_product": false
+  },
+  {
+    "file": "ridge.mp4",
+    "tags": "mountain ridge hike hiking trail green summit outdoors",
+    "shows_product": false
+  }
+]

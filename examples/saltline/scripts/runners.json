@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "Kilometre fifteen. Your legs are fine, but your head is gone.",
+      "visual": "A runner's view of an empty desert road at sunrise, moving forward",
+      "search": "road running sunrise",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "That's what losing salt feels like, and more water won't fix it.",
+      "visual": "Large salt crystals tumbling slowly through dark blue space",
+      "search": "salt crystals falling",
+      "shows_product": false
+    },
+    {
+      "line": "So stir one Saltline into half a litre before you head out.",
+      "visual": "Yellow powder pours from a torn sachet into a tall glass of water",
+      "search": "sachet pour powder glass",
+      "shows_product": true
+    }
+  ],
+  "cta": {
+    "line": "Saltline. Get your race box today.",
+    "visual": "The sachet stands on a white podium against a teal studio wall, turning slowly",
+    "search": "sachet podium studio",
+    "shows_product": true
+  },
+  "caption": "Sweat costs salt, not just water.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "runners"
+  ]
+}
