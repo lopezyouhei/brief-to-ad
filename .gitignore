@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# brief-to-ad
+runs/
+youtube-token.json
+client_secret*.json
+node_modules/

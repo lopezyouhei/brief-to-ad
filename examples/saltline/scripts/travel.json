@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "Long flights dry you out before the holiday even starts.",
+      "visual": "Drifting past green mountain ridges on a clear morning",
+      "search": "mountain ridge hiking",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "Saltline comes in flat sachets that fit in a passport pocket.",
+      "visual": "A row of sachets on a peach backdrop, camera sliding past",
+      "search": "row sachets box",
+      "shows_product": true
+    },
+    {
+      "line": "Ask for a cup of water, tear one open, and stir it in.",
+      "visual": "Yellow powder pours from a torn sachet into a tall glass of water",
+      "search": "sachet pour powder glass",
+      "shows_product": true
+    }
+  ],
+  "cta": {
+    "line": "Get the Saltline travel pack.",
+    "visual": "The sachet stands on a white podium against a teal studio wall, turning slowly",
+    "search": "sachet podium studio",
+    "shows_product": true
+  },
+  "caption": "Fits in a passport pocket.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "travel"
+  ]
+}

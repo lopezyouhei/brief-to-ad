@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "Most sports drinks taste like melted sweets.",
+      "visual": "Close-up of bubbles rising through a cold citrus drink with a slice of lemon",
+      "search": "fizz bubbles drink",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "Saltline tastes like lemon, because we kept it simple: citrus, salt, and zero sugar.",
+      "visual": "Top-down view of the sachet among slowly turning lemon slices",
+      "search": "sachet lemon citrus",
+      "shows_product": true
+    },
+    {
+      "line": "Pour it, stir it, and drink it cold.",
+      "visual": "Yellow powder pours from a torn sachet into a tall glass of water",
+      "search": "sachet pour powder glass",
+      "shows_product": true
+    }
+  ],
+  "cta": {
+    "line": "Saltline. Taste it for yourself.",
+    "visual": "The sachet stands on a white podium against a teal studio wall, turning slowly",
+    "search": "sachet podium studio",
+    "shows_product": true
+  },
+  "caption": "Tastes like citrus, not like syrup.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "flavour"
+  ]
+}

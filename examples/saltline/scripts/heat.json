@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "It's thirty five degrees, and it's only ten in the morning.",
+      "visual": "A glass of water slowly emptying in front of a coral wall",
+      "search": "glass water emptying",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "On days like this you sweat just standing still, and water only does half the job.",
+      "visual": "Yellow powder pours from a torn sachet into a tall glass of water",
+      "search": "sachet pour powder glass",
+      "shows_product": true
+    },
+    {
+      "line": "Saltline does the other half. One sachet, one glass, zero sugar.",
+      "visual": "Yellow powder pours from a torn sachet into a tall glass of water",
+      "search": "sachet pour powder glass",
+      "shows_product": true
+    }
+  ],
+  "cta": {
+    "line": "Order Saltline before the weekend.",
+    "visual": "The sachet stands on a white podium against a teal studio wall, turning slowly",
+    "search": "sachet podium studio",
+    "shows_product": true
+  },
+  "caption": "For days when water isn't enough.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "heat"
+  ]
+}

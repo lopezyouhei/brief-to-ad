@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "line": "Four hours in the saddle, and it's thirty degrees out there.",
+      "visual": "A runner's view of an empty desert road at sunrise, moving forward",
+      "search": "road running sunrise",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "Your jersey dries white. That's salt, and it came out of you.",
+      "visual": "Large salt crystals tumbling slowly through dark blue space",
+      "search": "salt crystals falling",
+      "shows_product": false
+    },
+    {
+      "line": "Put one Saltline in every bottle, and put it straight back.",
+      "visual": "Yellow powder pours from a torn sachet into a tall glass of water",
+      "search": "sachet pour powder glass",
+      "shows_product": true
+    }
+  ],
+  "cta": {
+    "line": "Saltline. Build your box today.",
+    "visual": "The sachet stands on a white podium against a teal studio wall, turning slowly",
+    "search": "sachet podium studio",
+    "shows_product": true
+  },
+  "caption": "One sachet per bottle.",
+  "hashtags": [
+    "electrolytes",
+    "saltline",
+    "cyclists"
+  ]
+}

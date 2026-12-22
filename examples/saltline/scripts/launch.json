@@ -1,0 +1,54 @@
+{
+  "hooks": [
+    {
+      "line": "Still tired after two litres of water?",
+      "visual": "A glass of water slowly emptying in front of a coral wall",
+      "search": "glass water emptying",
+      "shows_product": false
+    },
+    {
+      "line": "Ever wondered why sweat tastes salty?",
+      "visual": "Large salt crystals tumbling slowly through dark blue space",
+      "search": "salt crystals falling",
+      "shows_product": false
+    },
+    {
+      "line": "Long run tomorrow? Read this tonight.",
+      "visual": "A runner's view of an empty desert road at sunrise, moving forward",
+      "search": "road running sunrise",
+      "shows_product": false
+    }
+  ],
+  "body": [
+    {
+      "line": "Every hour of hard training costs you salt, and water alone won't bring it back.",
+      "visual": "Drifting past green mountain ridges on a clear morning",
+      "search": "mountain ridge hiking",
+      "shows_product": false
+    },
+    {
+      "line": "Saltline does. Tear one sachet into half a litre, and stir.",
+      "visual": "Yellow powder pours from a torn sachet into a tall glass of water",
+      "search": "sachet pour powder glass",
+      "shows_product": true
+    },
+    {
+      "line": "Crisp citrus, real electrolytes, zero sugar.",
+      "visual": "Top-down view of the sachet among slowly turning lemon slices",
+      "search": "sachet lemon citrus",
+      "shows_product": true
+    }
+  ],
+  "cta": {
+    "line": "Try Saltline today, and get twenty percent off your first box.",
+    "visual": "The sachet stands on a white podium against a teal studio wall, turning slowly",
+    "search": "sachet podium studio",
+    "shows_product": true
+  },
+  "caption": "Water is only half of it. Saltline puts the salt back.",
+  "hashtags": [
+    "electrolytes",
+    "running",
+    "hydration"
+  ]
+}
