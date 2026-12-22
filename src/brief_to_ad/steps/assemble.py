@@ -1,6 +1,8 @@
 import shutil
 from pathlib import Path
 
+from PIL import Image
+
 from brief_to_ad.media.ass import FONT, SIZES
 from brief_to_ad.media.ffmpeg import ffmpeg, measure_loudness
 from brief_to_ad.models import Beat, Renders
@@ -79,8 +81,11 @@ def render(ctx: Context, beats: list[Beat], audio: Path, captions: Path, out: Pa
     if ctx.spec.layout == "overlay":
         if not ctx.references:
             raise ValueError("The overlay layout needs a reference image")
+        trimmed = ctx.folder / "packshot.png"
+        image = Image.open(ctx.references[0]).convert("RGBA")
+        image.crop(image.getbbox()).save(trimmed)
         packshot = inputs.count("-i")
-        inputs += ["-loop", "1", "-t", f"{end}", "-i", ctx.references[0]]
+        inputs += ["-loop", "1", "-t", f"{end}", "-i", trimmed.resolve()]
         chains += [
             f"[{packshot}:v]fps={FPS},scale=-1:{round(height * 0.42)}[packshot]",
             "[cut][packshot]overlay=(W-w)/2:H*0.1+H*0.006*sin(t*2):shortest=1[over]",
